@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="app-title">Kanban</h1>
+      <button id="archive-toggle" class="btn btn-ghost" title="Show archived items">
+        🗃️ Archive <span id="archive-count" class="count-badge hidden">0</span>
+      </button>
+    </div>
+
+    <div class="header-center search-bar">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search cards by title or description…"
+        aria-label="Search cards"
+      />
+      <select id="label-filter" aria-label="Filter by label">
+        <option value="">All labels</option>
+      </select>
+      <select id="assignee-filter" aria-label="Filter by assignee">
+        <option value="">All assignees</option>
+      </select>
+      <button id="clear-filters" class="btn btn-ghost hidden" title="Clear all filters">✕ Clear</button>
+    </div>
+
+    <div class="header-right">
+      <button id="add-column-btn" class="btn btn-primary">+ Column</button>
+      <button id="theme-toggle" class="btn btn-ghost" title="Toggle dark/light mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="board" class="board" aria-label="Kanban board"></main>
+
+  <!-- Card editor modal -->
+  <div id="card-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="card-modal-title">Edit card</h2>
+        <button class="modal-close btn btn-ghost" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <form id="card-form" class="card-form">
+        <label class="field">
+          <span class="field-label">Title *</span>
+          <input type="text" name="title" required maxlength="200" placeholder="Card title" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Description</span>
+          <textarea name="description" rows="4" placeholder="Add a description…"></textarea>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Labels</span>
+          <div id="label-picker" class="label-picker"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Assignee</span>
+          <input type="text" name="assignee" placeholder="Assignee name (optional)" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">Column</span>
+          <select name="columnId" id="card-column-select"></select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="card-archive-btn" class="btn btn-ghost danger hidden">Archive</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Archive view -->
+  <div id="archive-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h2 id="archive-title">Archive</h2>
+        <button class="modal-close btn btn-ghost" data-close-archive aria-label="Close">✕</button>
+      </div>
+      <div id="archive-panels" class="archive-panels"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
